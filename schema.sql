@@ -7,20 +7,21 @@ USE ai_quiz_app;
 CREATE TABLE IF NOT EXISTS users (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(50) NOT NULL UNIQUE,
-  password_hash VARCHAR(255) NOT NULL,
+  password_plain VARCHAR(100) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS app_state (
-  id TINYINT UNSIGNED PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS user_states (
+  username VARCHAR(50) PRIMARY KEY,
   state_json LONGTEXT NOT NULL,
-  updated_by VARCHAR(50) NULL,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-INSERT IGNORE INTO users (id, username, password_hash) VALUES
-  (1, 'Arda', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
-  (2, 'Irem', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+INSERT INTO users (id, username, password_plain) VALUES
+  (1, 'Arda', 'Arda81'),
+  (2, 'Irem', 'Irem23')
+ON DUPLICATE KEY UPDATE password_plain = VALUES(password_plain);
 
-INSERT IGNORE INTO app_state (id, state_json, updated_by) VALUES
-  (1, '{}', 'System');
+INSERT IGNORE INTO user_states (username, state_json) VALUES
+  ('Arda', '{}'),
+  ('Irem', '{}');
